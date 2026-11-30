@@ -1,0 +1,497 @@
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  min-height: 100vh;
+  background: #f6f8fd;
+}
+
+/* ==========================================================================
+   Panel de marca
+   ========================================================================== */
+.login-marca {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 34px 46px 28px;
+  color: #e6edf9;
+  background:
+    radial-gradient(900px 520px at 12% 0%, rgba(37, 99, 235, 0.28), transparent 62%),
+    radial-gradient(700px 460px at 92% 88%, rgba(6, 182, 212, 0.16), transparent 60%),
+    linear-gradient(155deg, #07111f 0%, #0a1728 48%, #071322 100%);
+}
+
+.marca-cuadricula {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse at 40% 30%, #000 25%, transparent 78%);
+  pointer-events: none;
+}
+
+.marca-brillo {
+  position: absolute;
+  top: -140px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow:
+    0 0 0 60px rgba(56, 189, 248, 0.03),
+    0 0 0 140px rgba(56, 189, 248, 0.02);
+  pointer-events: none;
+}
+
+.marca-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8 55%, #0e7490);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 24px -10px rgba(37, 99, 235, 0.85);
+  flex: 0 0 auto;
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-texto strong,
+.login-marca-movil strong {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.logo-texto strong span,
+.login-marca-movil strong span {
+  color: #38bdf8;
+}
+
+.logo-texto small {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.62);
+}
+
+.marca-contenido {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  max-width: 560px;
+  padding: 52px 0 40px;
+}
+
+.marca-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  height: 27px;
+  padding: 0 12px;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.09);
+  color: #6ee7b7;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: pulso 2.2s infinite;
+}
+
+.marca-contenido h1 {
+  margin-top: 24px;
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #f8fafc;
+}
+
+.marca-contenido h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, #60a5fa, #22d3ee 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.marca-bajada {
+  max-width: 470px;
+  margin-top: 18px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(203, 213, 225, 0.78);
+}
+
+.beneficios {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios li {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+
+.beneficio-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  flex: 0 0 auto;
+}
+
+.beneficios strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #e2e8f0;
+}
+
+.beneficios div span {
+  display: block;
+  margin-top: 1px;
+  font-size: 12.5px;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  flex-wrap: wrap;
+}
+
+.pipeline-paso {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  background: rgba(15, 30, 51, 0.55);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.pipeline-paso b {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: rgba(125, 211, 252, 0.75);
+}
+
+.pipeline-paso.activo {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 116, 144, 0.24);
+  color: #e0f2fe;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08);
+}
+
+.pipeline-flecha {
+  width: 14px;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.marca-pie {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  color: rgba(148, 163, 184, 0.55);
+  letter-spacing: 0.02em;
+}
+
+.separador-punto {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Panel de acceso
+   ========================================================================== */
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px 24px;
+  background:
+    radial-gradient(700px 420px at 100% 0%, rgba(37, 99, 235, 0.07), transparent 60%),
+    #f6f8fd;
+}
+
+.login-caja {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 38px 30px;
+  background: #fff;
+  border: 1px solid #e6ebf4;
+  border-radius: 20px;
+  box-shadow:
+    0 1px 2px rgba(13, 23, 40, 0.04),
+    0 26px 60px -34px rgba(13, 23, 40, 0.3);
+  animation: subir 0.45s ease both;
+}
+
+.login-marca-movil {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.login-marca-movil .logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.login-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  color: var(--primario);
+}
+
+.login-caja h2 {
+  margin-top: 8px;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+
+.login-descripcion {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.google-host {
+  margin-top: 26px;
+  min-height: 0;
+}
+
+.google-host:empty {
+  display: none;
+}
+
+.google-host :is(div, iframe) {
+  margin: 0 auto;
+}
+
+.google-esqueleto {
+  width: 100%;
+  height: 44px;
+  margin-top: 26px;
+  border-radius: 999px;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  margin-top: 26px;
+  border: 1px solid #dadce0;
+  border-radius: 999px;
+  background: #fff;
+  color: #3c4043;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.google-btn:hover:not(:disabled) {
+  background: #f8faff;
+  border-color: #c9d3e0;
+  box-shadow: 0 2px 10px -4px rgba(13, 23, 40, 0.18);
+}
+
+.google-btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: var(--muted-2);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.separador::before,
+.separador::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--borde);
+}
+
+.boton-demo {
+  width: 100%;
+  height: 44px;
+  font-size: 13px;
+}
+
+.nota-modo {
+  display: flex;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 11px 12px;
+  border: 1px solid #dbe7ff;
+  border-radius: 10px;
+  background: #f4f8ff;
+  color: #34507a;
+}
+
+.nota-modo app-icono {
+  color: var(--primario);
+  margin-top: 1px;
+  flex: 0 0 auto;
+}
+
+.nota-modo p {
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.nota-modo code {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #e3edff;
+  color: #1e40af;
+}
+
+.login-legal {
+  margin-top: 22px;
+  font-size: 10.5px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--muted-2);
+}
+
+.login-pie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .login {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .login-marca {
+    padding: 30px 32px 24px;
+  }
+
+  .marca-contenido h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login-marca {
+    display: none;
+  }
+
+  .login-panel {
+    min-height: 100vh;
+    padding: 28px 18px 20px;
+  }
+
+  .login-marca-movil {
+    display: flex;
+  }
+
+  .login-caja {
+    padding: 30px 26px 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-caja {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 8px 4px;
+  }
+
+  .login-panel {
+    background: #f6f8fd;
+  }
+}

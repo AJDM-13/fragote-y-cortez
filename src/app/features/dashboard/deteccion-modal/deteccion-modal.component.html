@@ -1,0 +1,189 @@
+<div class="modal-fondo" (click)="cerrarModal()">
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-revision"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="modal-cabecera">
+      <div class="modal-titulo">
+        <span class="modal-eyebrow">REVISIÓN DE EVIDENCIA</span>
+        <h2 id="titulo-revision">
+          Inspección <span class="mono id-titulo">{{ deteccion.id }}</span>
+        </h2>
+        <div class="modal-badges">
+          <app-estado-badge [estado]="deteccion.estado_revision"></app-estado-badge>
+          <app-severidad-badge [severidad]="deteccion.severidad"></app-severidad-badge>
+          <span class="chip-linea">{{ linea(deteccion.linea_id) }}</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn-icono modal-cerrar"
+        [disabled]="guardando()"
+        (click)="cerrarModal()"
+        aria-label="Cerrar revisión"
+      >
+        <app-icono nombre="cerrar" [tamano]="19"></app-icono>
+      </button>
+    </header>
+
+    <div class="modal-cuerpo">
+      <div class="evidencia">
+        <div class="evidencia-marco">
+          <div class="lienzo" [class.zoom]="zoom()">
+            <img
+              *ngIf="!imagenError()"
+              [src]="deteccion.imagen_url"
+              [alt]="'Evidencia de ' + (deteccion.tipo_defecto | etiquetaTipo)"
+              (error)="imagenError.set(true)"
+            />
+
+            <div class="evidencia-error" *ngIf="imagenError()">
+              <app-icono nombre="imagen" [tamano]="30"></app-icono>
+              <span>No se pudo cargar la imagen de evidencia</span>
+            </div>
+
+            <div class="caja-yolo" *ngIf="caja as posicion" [style.left]="posicion.left" [style.top]="posicion.top"
+              [style.width]="posicion.width" [style.height]="posicion.height">
+              <span class="caja-etiqueta">
+                {{ deteccion.tipo_defecto | etiquetaTipo }}
+                · {{ deteccion.confianza * 100 | number: '1.1-1' }}%
+              </span>
+              <i class="esquina tl"></i>
+              <i class="esquina tr"></i>
+              <i class="esquina bl"></i>
+              <i class="esquina br"></i>
+            </div>
+          </div>
+
+          <div class="evidencia-hud">
+            <span><i class="punto-rojo"></i> CAM · {{ deteccion.linea_id }}</span>
+            <span>{{ deteccion.fecha_hora | date: 'dd/MM/yyyy HH:mm:ss' : 'America/Lima' }}</span>
+          </div>
+        </div>
+
+        <div class="evidencia-acciones">
+          <button type="button" class="btn btn-sm btn-secundario" (click)="zoom.set(!zoom())">
+            <app-icono nombre="zoom" [tamano]="15"></app-icono>
+            {{ zoom() ? 'Reducir' : 'Acercar' }}
+          </button>
+          <a
+            class="btn btn-sm btn-fantasma"
+            [href]="deteccion.imagen_url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icono nombre="externo" [tamano]="15"></app-icono>
+            Abrir original
+          </a>
+        </div>
+
+        <p class="evidencia-nota">
+          <app-icono nombre="info" [tamano]="13"></app-icono>
+          La caja delimitadora corresponde a la inferencia del modelo YOLO sobre el cuadro original.
+        </p>
+      </div>
+
+      <div class="detalle">
+        <section class="bloque">
+          <h3>Metadatos de la pieza</h3>
+          <dl class="metadatos">
+            <div>
+              <dt>Lote de producción</dt>
+              <dd class="mono">{{ deteccion.lote_produccion }}</dd>
+            </div>
+            <div>
+              <dt>Línea</dt>
+              <dd>{{ linea(deteccion.linea_id) }}</dd>
+            </div>
+            <div>
+              <dt>Fecha y hora (Lima)</dt>
+              <dd>{{ deteccion.fecha_hora | date: 'dd/MM/yyyy HH:mm:ss' : 'America/Lima' }}</dd>
+            </div>
+            <div>
+              <dt>Tipo de defecto</dt>
+              <dd>{{ deteccion.tipo_defecto | etiquetaTipo }}</dd>
+            </div>
+            <div>
+              <dt>Confianza del modelo</dt>
+              <dd class="confianza">{{ deteccion.confianza * 100 | number: '1.1-1' }}%</dd>
+            </div>
+            <div>
+              <dt>Umbral aplicado</dt>
+              <dd>{{ deteccion.umbral_aplicado * 100 | number: '1.0-0' }}%</dd>
+            </div>
+            <div class="ancho-completo">
+              <dt>Identificador</dt>
+              <dd class="mono id-completo">{{ deteccion.id }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="bloque revision">
+          <h3>Resolución de calidad</h3>
+          <p class="revision-ayuda">
+            Selecciona el estado final de la revisión. La decisión se guarda con tu usuario y marca
+            de tiempo.
+          </p>
+
+          <div class="estado-opciones" role="group" aria-label="Estado de revisión">
+            <button
+              *ngFor="let estado of estados"
+              type="button"
+              class="estado-opcion"
+              [attr.data-estado]="estado.valor"
+              [class.activo]="estadoSeleccionado() === estado.valor"
+              (click)="seleccionarEstado(estado.valor)"
+            >
+              <span class="estado-punto"></span>
+              {{ estado.etiqueta }}
+            </button>
+          </div>
+
+          <label class="campo-etiqueta etiqueta-observaciones" for="observaciones">
+            Observaciones <span>(opcional)</span>
+          </label>
+          <textarea
+            id="observaciones"
+            class="control"
+            maxlength="500"
+            [value]="observaciones()"
+            (input)="observaciones.set($any($event.target).value)"
+            placeholder="Detalla la verificación física, las acciones tomadas o el motivo del descarte…"
+          ></textarea>
+
+          <div class="contador">
+            <span>{{ caracteresRestantes }} caracteres restantes</span>
+            <span>Máx. 500</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="modal-pie">
+      <span class="modal-pie-nota">
+        <app-icono nombre="escudo" [tamano]="14"></app-icono>
+        La acción queda registrada en la trazabilidad del lote.
+      </span>
+
+      <div class="modal-pie-botones">
+        <button type="button" class="btn btn-fantasma" [disabled]="guardando()" (click)="cerrarModal()">
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn btn-primario"
+          [disabled]="!hayCambios || guardando()"
+          (click)="guardar()"
+        >
+          <span class="spinner" *ngIf="guardando()"></span>
+          <app-icono *ngIf="!guardando()" nombre="check" [tamano]="16"></app-icono>
+          {{ guardando() ? 'Guardando…' : hayCambios ? 'Guardar revisión' : 'Sin cambios' }}
+        </button>
+      </div>
+    </footer>
+  </section>
+</div>

@@ -1,0 +1,304 @@
+<div class="contenedor-pagina">
+  <header class="pagina-cabecera">
+    <div>
+      <span class="pagina-eyebrow">TRAZABILIDAD DE CALIDAD</span>
+      <h1>Detecciones</h1>
+      <p class="pagina-descripcion">
+        Revisa las evidencias capturadas por la línea de inspección y actualiza su estado.
+      </p>
+    </div>
+
+    <div class="acciones-cabecera">
+      <button type="button" class="btn btn-secundario" [disabled]="exportando()" (click)="exportarCsv()">
+        <app-icono nombre="descargar" [tamano]="16"></app-icono>
+        {{ exportando() ? 'Exportando…' : 'Exportar CSV' }}
+      </button>
+      <button type="button" class="btn btn-primario" [disabled]="cargando()" (click)="recargar()">
+        <app-icono nombre="refrescar" [tamano]="16" [class.girando]="cargando()"></app-icono>
+        Actualizar
+      </button>
+    </div>
+  </header>
+
+  <form class="card filtros" [formGroup]="form" (ngSubmit)="aplicarFiltros()">
+    <div class="filtros-grid">
+      <div class="campo campo-busqueda">
+        <label for="busqueda">Buscar</label>
+        <div class="control-grupo">
+          <app-icono nombre="buscar" [tamano]="16"></app-icono>
+          <input
+            id="busqueda"
+            class="control"
+            type="search"
+            formControlName="busqueda"
+            placeholder="ID, lote o línea…"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="linea_id">Línea</label>
+        <select id="linea_id" class="control" formControlName="linea_id">
+          <option value="">Todas las líneas</option>
+          <option *ngFor="let codigoLinea of lineas" [value]="codigoLinea">{{ linea(codigoLinea) }}</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="tipo_defecto">Tipo de defecto</label>
+        <select id="tipo_defecto" class="control" formControlName="tipo_defecto">
+          <option value="">Todos los tipos</option>
+          <option *ngFor="let tipo of tipos" [value]="tipo.valor">{{ tipo.etiqueta }}</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="severidad">Severidad</label>
+        <select id="severidad" class="control" formControlName="severidad">
+          <option value="">Todas</option>
+          <option *ngFor="let severidad of severidades" [value]="severidad.valor">
+            {{ severidad.etiqueta }}
+          </option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="estado_revision">Estado</label>
+        <select id="estado_revision" class="control" formControlName="estado_revision">
+          <option value="">Todos</option>
+          <option *ngFor="let estado of estados" [value]="estado.valor">{{ estado.etiqueta }}</option>
+        </select>
+      </div>
+
+      <div class="campo campo-fecha">
+        <label for="fecha_inicio">Desde</label>
+        <input id="fecha_inicio" class="control" type="date" formControlName="fecha_inicio" />
+      </div>
+
+      <div class="campo campo-fecha">
+        <label for="fecha_fin">Hasta</label>
+        <input id="fecha_fin" class="control" type="date" formControlName="fecha_fin" />
+      </div>
+    </div>
+
+    <div class="filtros-pie">
+      <span class="filtros-conteo">
+        <app-icono nombre="filtro" [tamano]="14"></app-icono>
+        {{ contarFiltros() === 0 ? 'Sin filtros adicionales' : contarFiltros() + ' filtros activos' }}
+      </span>
+
+      <div class="filtros-botones">
+        <button type="button" class="btn btn-fantasma" (click)="limpiarFiltros()">Limpiar filtros</button>
+        <button type="submit" class="btn btn-primario">
+          <app-icono nombre="buscar" [tamano]="16"></app-icono>
+          Aplicar filtros
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div *ngIf="error()" class="banner-error">
+    <app-icono nombre="alerta" [tamano]="18"></app-icono>
+    <div>
+      <strong>No se pudo cargar el listado</strong>
+      <span>{{ error() }}</span>
+    </div>
+    <button type="button" class="btn btn-sm btn-secundario" (click)="recargar()">Reintentar</button>
+  </div>
+
+  <section class="card tabla-card">
+    <div class="tabla-cabecera">
+      <div>
+        <h2 class="card-titulo">Registro de inspecciones</h2>
+        <p class="card-subtitulo">
+          <strong>{{ total() | number: '1.0-0' }}</strong> detecciones encontradas · horario America/Lima
+        </p>
+      </div>
+      <span class="chip-registros" *ngIf="pagina()">
+        Página {{ paginaActual() }} de {{ totalPaginas() }}
+      </span>
+    </div>
+
+    <div class="tabla-envoltura">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th class="col-evidencia">Evidencia</th>
+            <th>Lote / ID</th>
+            <th>Línea</th>
+            <th>Defecto</th>
+            <th>Severidad</th>
+            <th class="col-confianza">Confianza</th>
+            <th>Fecha (Lima)</th>
+            <th>Estado</th>
+            <th class="col-accion"><span class="sr-only">Acciones</span></th>
+          </tr>
+        </thead>
+
+        <tbody *ngIf="!cargando() || pagina(); else esqueletos">
+          <tr
+            *ngFor="let deteccion of detecciones(); trackBy: trackByDeteccion"
+            class="fila"
+            tabindex="0"
+            [attr.aria-label]="'Revisar detección ' + deteccion.id"
+            (click)="abrirDetalle(deteccion)"
+            (keydown.enter)="abrirDetalle(deteccion)"
+          >
+            <td>
+              <span class="miniatura">
+                <img
+                  [src]="deteccion.imagen_url"
+                  [alt]="'Evidencia de ' + (deteccion.tipo_defecto | etiquetaTipo)"
+                  loading="lazy"
+                  (error)="alFallarImagen($event)"
+                />
+              </span>
+            </td>
+
+            <td>
+              <div class="celda-lote">
+                <strong class="mono">{{ deteccion.lote_produccion }}</strong>
+                <span class="mono id-corto" [title]="deteccion.id">{{ deteccion.id }}</span>
+              </div>
+            </td>
+
+            <td>
+              <span class="linea-chip">{{ linea(deteccion.linea_id) }}</span>
+            </td>
+
+            <td>
+              <div class="celda-defecto">
+                <span class="punto-tipo" [ngClass]="'tipo-' + deteccion.tipo_defecto"></span>
+                <span>{{ deteccion.tipo_defecto | etiquetaTipo }}</span>
+              </div>
+            </td>
+
+            <td><app-severidad-badge [severidad]="deteccion.severidad"></app-severidad-badge></td>
+
+            <td>
+              <div class="celda-confianza">
+                <span class="mono">{{ deteccion.confianza * 100 | number: '1.1-1' }}%</span>
+                <span class="barra-confianza">
+                  <span
+                    class="barra-relleno"
+                    [style.width.%]="deteccion.confianza * 100"
+                    [class.baja]="deteccion.confianza < 0.8"
+                  ></span>
+                </span>
+              </div>
+            </td>
+
+            <td>
+              <span class="fecha-celda">{{ deteccion.fecha_hora | date: 'dd/MM/yy' : 'America/Lima' }}</span>
+              <span class="hora-celda">{{ deteccion.fecha_hora | date: 'HH:mm' : 'America/Lima' }}</span>
+            </td>
+
+            <td><app-estado-badge [estado]="deteccion.estado_revision"></app-estado-badge></td>
+
+            <td class="col-accion">
+              <button
+                type="button"
+                class="btn-revisar"
+                (click)="$event.stopPropagation(); abrirDetalle(deteccion)"
+                [attr.aria-label]="'Revisar detección ' + deteccion.id"
+              >
+                <app-icono nombre="ojo" [tamano]="16"></app-icono>
+                Revisar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+
+        <ng-template #esqueletos>
+          <tbody>
+            <tr *ngFor="let fila of [1, 2, 3, 4, 5, 6, 7, 8]" class="fila-esqueleto">
+              <td><span class="skeleton bloque-miniatura"></span></td>
+              <td>
+                <span class="skeleton bloque-texto ancho-70"></span>
+                <span class="skeleton bloque-texto ancho-40"></span>
+              </td>
+              <td><span class="skeleton bloque-texto ancho-50"></span></td>
+              <td><span class="skeleton bloque-texto ancho-70"></span></td>
+              <td><span class="skeleton bloque-badge"></span></td>
+              <td><span class="skeleton bloque-texto ancho-60"></span></td>
+              <td><span class="skeleton bloque-texto ancho-60"></span></td>
+              <td><span class="skeleton bloque-badge"></span></td>
+              <td><span class="skeleton bloque-texto ancho-60"></span></td>
+            </tr>
+          </tbody>
+        </ng-template>
+      </table>
+
+      <div *ngIf="!cargando() && total() === 0 && !error()" class="estado-vacio">
+        <span class="estado-vacio-icono"><app-icono nombre="buscar" [tamano]="22"></app-icono></span>
+        <strong>No se encontraron detecciones</strong>
+        <p>Prueba ampliando el rango de fechas o limpiando los filtros aplicados.</p>
+        <button type="button" class="btn btn-secundario btn-sm" (click)="limpiarFiltros()">
+          Limpiar filtros
+        </button>
+      </div>
+
+      <div class="capa-cargando" *ngIf="cargando() && pagina()">
+        <span class="spinner spinner-oscuro"></span>
+      </div>
+    </div>
+
+    <footer class="tabla-pie" *ngIf="total() > 0">
+      <div class="pie-info">
+        Mostrando <strong>{{ desdeMostrado() }}–{{ hastaMostrado() }}</strong> de
+        <strong>{{ total() | number: '1.0-0' }}</strong>
+        <span class="pie-separador"></span>
+        <label class="pie-limite">
+          Filas
+          <select class="control-mini" [value]="limite()" (change)="cambiarLimite($event)">
+            <option *ngFor="let tamano of tamanos" [value]="tamano" [selected]="tamano === limite()">{{ tamano }}</option>
+          </select>
+        </label>
+      </div>
+
+      <nav class="paginacion" aria-label="Paginación de detecciones">
+        <button
+          type="button"
+          class="pagina-btn"
+          [disabled]="paginaActual() === 1"
+          (click)="cambiarPagina(paginaActual() - 1)"
+          aria-label="Página anterior"
+        >
+          <app-icono nombre="chevron-izq" [tamano]="15"></app-icono>
+        </button>
+
+        <ng-container *ngFor="let numero of paginas()">
+          <span *ngIf="numero === '…'; else botonPagina" class="pagina-puntos">…</span>
+          <ng-template #botonPagina>
+            <button
+              type="button"
+              class="pagina-btn"
+              [class.activo]="numero === paginaActual()"
+              (click)="cambiarPagina(numero)"
+            >
+              {{ numero }}
+            </button>
+          </ng-template>
+        </ng-container>
+
+        <button
+          type="button"
+          class="pagina-btn"
+          [disabled]="paginaActual() === totalPaginas()"
+          (click)="cambiarPagina(paginaActual() + 1)"
+          aria-label="Página siguiente"
+        >
+          <app-icono nombre="chevron-der" [tamano]="15"></app-icono>
+        </button>
+      </nav>
+    </footer>
+  </section>
+</div>
+
+<app-deteccion-modal
+  *ngIf="seleccionada() as deteccion"
+  [deteccion]="deteccion"
+  (cerrar)="cerrarDetalle()"
+  (actualizado)="alActualizar($event)"
+></app-deteccion-modal>

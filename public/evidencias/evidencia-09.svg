@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Evidencia de dimension_incorrecta">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset=".55" stop-color="#0a1626"/>
+      <stop offset="1" stop-color="#060d18"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#aeb7c4"/>
+      <stop offset=".32" stop-color="#8b95a3"/>
+      <stop offset=".62" stop-color="#9aa4b2"/>
+      <stop offset="1" stop-color="#6c7684"/>
+    </linearGradient>
+    <linearGradient id="brilloPlaca" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".35" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".22"/>
+    </linearGradient>
+    <radialGradient id="abolladura" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#4b5563"/>
+      <stop offset=".6" stop-color="#7c8794"/>
+      <stop offset="1" stop-color="#c3cad4"/>
+    </radialGradient>
+    <radialGradient id="vineta" cx=".5" cy=".45" r=".78">
+      <stop offset=".55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".55"/>
+    </radialGradient>
+    <filter id="brilloFisura" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#000000" flood-opacity=".7"/>
+    </filter>
+    <filter id="ruido">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="63" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity=".025"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#fondo)"/>
+  <g stroke="#38bdf8" stroke-width=".6" opacity=".13"><path d="M0 0V600"/><path d="M48 0V600"/><path d="M96 0V600"/><path d="M144 0V600"/><path d="M192 0V600"/><path d="M240 0V600"/><path d="M288 0V600"/><path d="M336 0V600"/><path d="M384 0V600"/><path d="M432 0V600"/><path d="M480 0V600"/><path d="M528 0V600"/><path d="M576 0V600"/><path d="M624 0V600"/><path d="M672 0V600"/><path d="M720 0V600"/><path d="M768 0V600"/><path d="M816 0V600"/><path d="M864 0V600"/><path d="M912 0V600"/><path d="M960 0V600"/><path d="M0 0H960"/><path d="M0 48H960"/><path d="M0 96H960"/><path d="M0 144H960"/><path d="M0 192H960"/><path d="M0 240H960"/><path d="M0 288H960"/><path d="M0 336H960"/><path d="M0 384H960"/><path d="M0 432H960"/><path d="M0 480H960"/><path d="M0 528H960"/><path d="M0 576H960"/></g>
+
+  <g>
+    <rect x="90" y="76" width="780" height="448" rx="20" fill="#050b14" opacity=".55"/>
+    <rect x="86" y="72" width="780" height="448" rx="20" fill="url(#metal)"/>
+    <rect x="86" y="72" width="780" height="448" rx="20" fill="url(#brilloPlaca)"/>
+    <rect x="86" y="72" width="780" height="448" rx="20" fill="#ffffff" filter="url(#ruido)" opacity=".55"/>
+
+    <circle cx="130" cy="116" r="11" fill="#2b3542" opacity=".8"/>
+    <circle cx="130" cy="116" r="5" fill="#111827" opacity=".65"/>
+    <circle cx="822" cy="116" r="11" fill="#2b3542" opacity=".8"/>
+    <circle cx="822" cy="116" r="5" fill="#111827" opacity=".65"/>
+    <circle cx="130" cy="476" r="11" fill="#2b3542" opacity=".8"/>
+    <circle cx="130" cy="476" r="5" fill="#111827" opacity=".65"/>
+    <circle cx="822" cy="476" r="11" fill="#2b3542" opacity=".8"/>
+    <circle cx="822" cy="476" r="5" fill="#111827" opacity=".65"/>
+
+    <path d="M441 304 l34 6" stroke="#e5e7eb" stroke-width=".8" opacity="0.18"/><path d="M145 248 l34 -3" stroke="#e5e7eb" stroke-width=".8" opacity="0.16"/><path d="M709 192 l31 -6" stroke="#e5e7eb" stroke-width=".8" opacity="0.17"/><path d="M452 255 l49 -3" stroke="#e5e7eb" stroke-width=".8" opacity="0.07"/><path d="M597 375 l22 -7" stroke="#e5e7eb" stroke-width=".8" opacity="0.17"/>
+    
+      <g>
+        <path d="M870 200.6 L808.8 208.6 L817.0 258.4 L815.7 297.4 L870 305.4 Z" fill="#0a1320" stroke="#111827" stroke-width="2"/>
+        <path d="M825.5 258.4 l18 -6" stroke="#e5e7eb" stroke-width="1.4" opacity=".5"/>
+        <path d="M760 200.6 h96" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 4" opacity=".55"/>
+        <path d="M760 305.4 h96" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 4" opacity=".55"/>
+        <text x="748" y="258.4" text-anchor="end" fill="#7dd3fc" font-family="monospace" font-size="13">± 0.8 mm</text>
+      </g>
+
+    <rect x="86" y="72" width="780" height="448" rx="20" fill="none" stroke="#e2e8f0" stroke-opacity=".35" stroke-width="1.4"/>
+    <rect x="86" y="72" width="780" height="448" rx="20" fill="url(#vineta)"/>
+  </g>
+
+  <g font-family="'Cascadia Code','Consolas',monospace" fill="#cbd5e1">
+    <text x="26" y="38" font-size="13" letter-spacing="1.5">CAM · LINEA_01</text>
+    <text x="934" y="38" font-size="12" text-anchor="end" opacity=".72">2026-11-29 19:33:21</text>
+    <text x="26" y="576" font-size="10.5" fill="#64748b" letter-spacing="1">EVIDENCIA · YOLOv8 · 960×600</text>
+    <text x="934" y="576" font-size="10.5" text-anchor="end" fill="#64748b">CONF 0.832</text>
+  </g>
+
+  <g stroke="#38bdf8" stroke-width="2" opacity=".7" fill="none">
+    <path d="M20 54V20h34"/>
+    <path d="M940 54V20h-34"/>
+    <path d="M20 546v34h34"/>
+    <path d="M940 546v34h-34"/>
+  </g>
+
+  <rect width="960" height="600" fill="url(#scan)"/>
+</svg>

@@ -1,0 +1,221 @@
+<div class="contenedor-pagina">
+  <header class="pagina-cabecera">
+    <div>
+      <span class="pagina-eyebrow">MONITOREO EN TIEMPO REAL</span>
+      <h1>Estado de la línea de producción</h1>
+      <p class="pagina-descripcion">
+        Indicadores consolidados de inspección visual.
+        <span *ngIf="useMocks" class="chip-demo">Datos simulados</span>
+      </p>
+    </div>
+
+    <div class="cabecera-acciones">
+      <div class="rango-selector" role="group" aria-label="Rango de fechas">
+        <button
+          *ngFor="let r of rangos"
+          type="button"
+          class="rango-btn"
+          [class.activo]="rangoActivo() === r.clave"
+          (click)="cambiarRango(r.clave)"
+        >
+          {{ r.etiqueta }}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-secundario btn-icono boton-recargar"
+        title="Actualizar indicadores"
+        aria-label="Actualizar indicadores"
+        [disabled]="cargando()"
+        (click)="cargar()"
+      >
+        <app-icono nombre="refrescar" [tamano]="17" [class.girando]="cargando()"></app-icono>
+      </button>
+    </div>
+  </header>
+
+  <div *ngIf="error()" class="banner-error">
+    <app-icono nombre="alerta" [tamano]="18"></app-icono>
+    <div>
+      <strong>No se pudieron actualizar los indicadores</strong>
+      <span>{{ error() }}</span>
+    </div>
+    <button type="button" class="btn btn-sm btn-secundario" (click)="cargar()">Reintentar</button>
+  </div>
+
+  <section class="kpis" aria-label="Indicadores clave">
+    <app-kpi-card
+      etiqueta="Piezas inspeccionadas"
+      [valor]="(totalInspeccionados() | number: '1.0-0') ?? '0'"
+      [detalle]="'Periodo de ' + dias() + ' días · 3 líneas'"
+      icono="capas"
+      tono="azul"
+      [cargando]="cargando() && !resumen()"
+    ></app-kpi-card>
+
+    <app-kpi-card
+      etiqueta="Defectos detectados"
+      [valor]="(totalDefectos() | number: '1.0-0') ?? '0'"
+      [detalle]="'Tasa de defecto ' + (tasaDefecto() | number: '1.2-2') + '%'"
+      icono="alerta"
+      tono="rojo"
+      [cargando]="cargando() && !resumen()"
+    ></app-kpi-card>
+
+    <app-kpi-card
+      etiqueta="Eficiencia de calidad"
+      [valor]="(eficiencia() | number: '1.2-2') + '%'"
+      detalle="Objetivo operativo ≥ 99.00%"
+      icono="escudo"
+      tono="verde"
+      [cargando]="cargando() && !resumen()"
+    ></app-kpi-card>
+
+    <app-kpi-card
+      etiqueta="Alertas activas"
+      [valor]="(alertasActivas() | number: '1.0-0') ?? '0'"
+      detalle="Pendientes de severidad alta o crítica"
+      icono="objetivo"
+      tono="ambar"
+      [cargando]="cargando() && !resumen()"
+    ></app-kpi-card>
+  </section>
+
+  <section class="panel-grid">
+    <article class="card panel panel-tendencia">
+      <div class="card-cabecera">
+        <div>
+          <h2 class="card-titulo">Tendencia de detecciones</h2>
+          <p class="card-subtitulo">
+            Eventos por día en horario de Lima
+            <span class="punto-separador"></span>
+            {{ dias() }} días
+          </p>
+        </div>
+        <div class="leyenda">
+          <span class="leyenda-item"><i class="muestra azul"></i> Detecciones</span>
+          <span class="leyenda-item"><i class="muestra rojo"></i> Alta / crítica</span>
+        </div>
+      </div>
+
+      <div class="panel-grafico alto">
+        <app-grafico
+          *ngIf="graficoTendencia() as config; else cargandoGrafico"
+          tipo="line"
+          [config]="config"
+          ariaLabel="Tendencia diaria de detecciones de defectos"
+        ></app-grafico>
+        <ng-template #cargandoGrafico>
+          <div class="grafico-esqueleto skeleton"></div>
+        </ng-template>
+      </div>
+    </article>
+
+    <article class="card panel panel-dona">
+      <div class="card-cabecera">
+        <div>
+          <h2 class="card-titulo">Distribución por tipo</h2>
+          <p class="card-subtitulo">Clasificación YOLO de la muestra</p>
+        </div>
+      </div>
+
+      <div class="panel-grafico dona">
+        <div class="dona-envoltorio">
+          <app-grafico
+            *ngIf="graficoDona() as config; else cargandoDona"
+            tipo="doughnut"
+            [config]="config"
+            ariaLabel="Distribución de defectos por tipo"
+          ></app-grafico>
+          <ng-template #cargandoDona>
+            <div class="grafico-esqueleto skeleton"></div>
+          </ng-template>
+          <div class="dona-centro" *ngIf="graficoDona()">
+            <strong>{{ totalMuestra() | number: '1.0-0' }}</strong>
+            <span>detecciones</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel-grid panel-grid-igual">
+    <article class="card panel">
+      <div class="card-cabecera">
+        <div>
+          <h2 class="card-titulo">Defectos por línea</h2>
+          <p class="card-subtitulo">Volumen y severidad por estación de inspección</p>
+        </div>
+        <span class="chip-suave">3 líneas</span>
+      </div>
+
+      <div class="panel-grafico medio">
+        <app-grafico
+          *ngIf="graficoLineas() as config; else cargandoLineas"
+          tipo="bar"
+          [config]="config"
+          ariaLabel="Defectos por línea y severidad"
+        ></app-grafico>
+        <ng-template #cargandoLineas>
+          <div class="grafico-esqueleto skeleton"></div>
+        </ng-template>
+      </div>
+    </article>
+
+    <article class="card panel panel-alertas">
+      <div class="card-cabecera">
+        <div>
+          <h2 class="card-titulo">Requieren revisión</h2>
+          <p class="card-subtitulo">Detecciones pendientes de alta severidad</p>
+        </div>
+        <a class="enlace-ver" routerLink="/dashboard/detecciones" [queryParams]="{ estado_revision: 'PENDIENTE' }">
+          Ver todas
+          <app-icono nombre="chevron-der" [tamano]="14"></app-icono>
+        </a>
+      </div>
+
+      <div class="lista-alertas" *ngIf="alertas().length; else sinAlertas">
+        <a
+          *ngFor="let alerta of alertas()"
+          class="alerta"
+          routerLink="/dashboard/detecciones"
+          [queryParams]="{ estado_revision: 'PENDIENTE', severidad: alerta.severidad }"
+        >
+          <span class="alerta-icono" [class.critica]="alerta.severidad === 'CRITICA'">
+            <app-icono nombre="alerta" [tamano]="16"></app-icono>
+          </span>
+
+          <span class="alerta-cuerpo">
+            <span class="alerta-titulo">
+              <strong>{{ alerta.tipo_defecto | etiquetaTipo }}</strong>
+              <app-severidad-badge [severidad]="alerta.severidad"></app-severidad-badge>
+            </span>
+            <span class="alerta-meta">
+              <span class="mono">{{ alerta.lote_produccion }}</span>
+              <span class="punto-separador"></span>
+              <span>{{ linea(alerta.linea_id) }}</span>
+              <span class="punto-separador"></span>
+              <span>{{ tiempo(alerta.fecha_hora) }}</span>
+            </span>
+          </span>
+
+          <app-icono class="alerta-flecha" nombre="chevron-der" [tamano]="15"></app-icono>
+        </a>
+      </div>
+
+      <ng-template #sinAlertas>
+        <div class="estado-vacio">
+          <span class="estado-vacio-icono"><app-icono nombre="check-circulo" [tamano]="22"></app-icono></span>
+          <strong>Sin alertas pendientes</strong>
+          <p>No hay detecciones de severidad alta o crítica por revisar.</p>
+        </div>
+      </ng-template>
+
+      <p class="actualizado">
+        <span class="punto"></span>
+        Actualizado a las {{ actualizado() || '—' }} · America/Lima
+      </p>
+    </article>
+  </section>
+</div>

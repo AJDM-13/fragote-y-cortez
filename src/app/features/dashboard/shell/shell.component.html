@@ -1,0 +1,118 @@
+<div class="shell" [class.menu-abierto]="menuAbierto()">
+  <div class="shell-fondo" *ngIf="menuAbierto()" (click)="cerrarMenu()"></div>
+
+  <aside class="sidebar">
+    <a class="sidebar-logo" routerLink="/dashboard" (click)="cerrarMenu()">
+      <span class="logo">
+        <app-icono nombre="objetivo" [tamano]="22" [trazo]="1.6"></app-icono>
+      </span>
+      <span class="logo-texto">
+        <strong>VIGÍA <span>QC</span></strong>
+        <small>Control de calidad</small>
+      </span>
+    </a>
+
+    <div class="sidebar-linea">
+      <span class="punto"></span>
+      <div>
+        <strong>Línea de producción</strong>
+        <small>Monitoreo activo · 3 líneas</small>
+      </div>
+      <span class="live">LIVE</span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navegación principal">
+      <span class="nav-etiqueta">OPERACIÓN</span>
+
+      <a
+        *ngFor="let item of navegacion"
+        class="nav-item"
+        [routerLink]="item.ruta"
+        routerLinkActive="activo"
+        [routerLinkActiveOptions]="{ exact: item.exacto }"
+        (click)="cerrarMenu()"
+      >
+        <app-icono [nombre]="item.icono" [tamano]="18"></app-icono>
+        <span>{{ item.etiqueta }}</span>
+      </a>
+
+      <span class="nav-etiqueta nav-etiqueta-secundaria">TRAZABILIDAD</span>
+      <span class="nav-item nav-item-deshabilitado" title="Disponible en la siguiente iteración">
+        <app-icono nombre="capas" [tamano]="18"></app-icono>
+        <span>Lotes</span>
+        <span class="nav-proximamente">Pronto</span>
+      </span>
+      <span class="nav-item nav-item-deshabilitado" title="Disponible en la siguiente iteración">
+        <app-icono nombre="grafico" [tamano]="18"></app-icono>
+        <span>Reportes</span>
+        <span class="nav-proximamente">Pronto</span>
+      </span>
+    </nav>
+
+    <div class="sidebar-pie">
+      <div class="estado-sistema">
+        <span class="estado-icono"><app-icono nombre="escudo" [tamano]="17"></app-icono></span>
+        <div>
+          <strong>Sistema operativo</strong>
+          <span>API conectada · v1.0.0</span>
+        </div>
+      </div>
+      <p class="sidebar-copy">© {{ anio }} VIGÍA QC · Grupo 2</p>
+    </div>
+  </aside>
+
+  <div class="shell-principal">
+    <header class="topbar">
+      <button class="btn-icono boton-menu" type="button" (click)="menuAbierto.set(true)" aria-label="Abrir menú">
+        <app-icono nombre="menu" [tamano]="20"></app-icono>
+      </button>
+
+      <div class="topbar-titulo">
+        <span class="topbar-eyebrow">CONTROL DE CALIDAD</span>
+        <h1>{{ tituloPagina() }}</h1>
+      </div>
+
+      <div class="topbar-acciones">
+        <div class="topbar-reloj">
+          <app-icono nombre="reloj" [tamano]="17"></app-icono>
+          <div>
+            <span>{{ fechaHoy() }}</span>
+            <strong>{{ horaActual() }} <small>Lima</small></strong>
+          </div>
+        </div>
+
+        <span class="topbar-separador"></span>
+
+        <details class="usuario-menu">
+          <summary>
+            <span class="avatar">{{ iniciales() || 'QC' }}</span>
+            <span class="usuario-datos">
+              <strong>{{ usuario()?.nombre }}</strong>
+              <small>{{ usuario()?.rol }}</small>
+            </span>
+            <app-icono nombre="flecha-abajo" [tamano]="14"></app-icono>
+          </summary>
+
+          <div class="usuario-dropdown">
+            <div class="usuario-dropdown-cabecera">
+              <span class="avatar avatar-grande">{{ iniciales() || 'QC' }}</span>
+              <div>
+                <strong>{{ usuario()?.nombre }}</strong>
+                <span>{{ usuario()?.email }}</span>
+              </div>
+            </div>
+            <div class="usuario-dropdown-separador"></div>
+            <button type="button" class="usuario-salir" (click)="cerrarSesion()">
+              <app-icono nombre="salir" [tamano]="16"></app-icono>
+              Cerrar sesión
+            </button>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main class="shell-contenido">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,499 @@
+/* ==========================================================================
+   VIGÍA QC — Sistema de diseño global
+   Dashboard de detección de defectos en línea de producción
+   ========================================================================== */
+
+:root {
+  /* Superficies */
+  --fondo: #f2f5fb;
+  --fondo-alt: #e9eef8;
+  --superficie: #ffffff;
+  --superficie-2: #f8fafc;
+  --superficie-3: #f1f5f9;
+  --borde: #e4e9f2;
+  --borde-fuerte: #cbd5e1;
+
+  /* Texto */
+  --tinta: #0d1728;
+  --tinta-2: #334155;
+  --muted: #64748b;
+  --muted-2: #94a3b8;
+
+  /* Marca */
+  --primario: #2563eb;
+  --primario-600: #1d4ed8;
+  --primario-700: #1e40af;
+  --primario-suave: #e8efff;
+  --acento: #06b6d4;
+  --acento-suave: #e0f7fb;
+
+  /* Semántica */
+  --exito: #0f9d76;
+  --exito-suave: #e6f8f1;
+  --alerta: #e08a00;
+  --alerta-suave: #fdf3df;
+  --peligro: #e5484d;
+  --peligro-suave: #fdecec;
+  --critico: #b42318;
+  --critico-suave: #fce9e7;
+
+  /* Estructura */
+  --sidebar: #0a1424;
+  --sidebar-2: #0e1e35;
+  --radio: 16px;
+  --radio-md: 12px;
+  --radio-sm: 9px;
+  --sombra-xs: 0 1px 2px rgba(13, 23, 40, 0.05);
+  --sombra-sm: 0 1px 2px rgba(13, 23, 40, 0.05), 0 4px 14px -6px rgba(13, 23, 40, 0.1);
+  --sombra: 0 14px 34px -18px rgba(13, 23, 40, 0.28);
+  --sombra-lg: 0 30px 70px -24px rgba(13, 23, 40, 0.4);
+  --anillo: 0 0 0 3px rgba(37, 99, 235, 0.16);
+
+  /* Tipografía */
+  --fuente: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background-color: var(--fondo);
+  background-image:
+    radial-gradient(900px 500px at 100% -10%, rgba(37, 99, 235, 0.06), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(6, 182, 212, 0.05), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Scrollbars -------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c3cddd transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #c3cddd;
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #a9b6ca;
+  background-clip: content-box;
+}
+
+/* ==========================================================================
+   Utilidades
+   ========================================================================== */
+.mono {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.contenedor-pagina {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 30px 34px 56px;
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn svg {
+  flex: 0 0 auto;
+}
+
+.btn-primario {
+  color: #fff;
+  background: linear-gradient(180deg, #2f6ff0, var(--primario-600));
+  box-shadow: 0 1px 2px rgba(29, 78, 216, 0.4), 0 8px 20px -10px rgba(29, 78, 216, 0.65);
+}
+
+.btn-primario:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2a65e0, #1b46c4);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(29, 78, 216, 0.35), 0 14px 26px -12px rgba(29, 78, 216, 0.7);
+}
+
+.btn-secundario {
+  color: var(--tinta-2);
+  background: var(--superficie);
+  border-color: var(--borde-fuerte);
+  box-shadow: var(--sombra-xs);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background: var(--superficie-2);
+  border-color: #b6c2d6;
+}
+
+.btn-fantasma {
+  color: var(--muted);
+}
+
+.btn-fantasma:hover:not(:disabled) {
+  background: var(--superficie-3);
+  color: var(--tinta);
+}
+
+.btn-peligro {
+  color: #fff;
+  background: linear-gradient(180deg, #ef5a5f, var(--peligro));
+  box-shadow: 0 8px 18px -10px rgba(229, 72, 77, 0.8);
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+.btn-icono {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+
+.btn-icono:hover:not(:disabled) {
+  background: var(--superficie-3);
+  color: var(--tinta);
+}
+
+/* ==========================================================================
+   Formularios
+   ========================================================================== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo > label,
+.campo-etiqueta {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.control {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-sm);
+  background-color: var(--superficie);
+  color: var(--tinta);
+  font-size: 13.5px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.control::placeholder {
+  color: var(--muted-2);
+}
+
+.control:hover {
+  border-color: #b9c5d8;
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: var(--anillo);
+}
+
+select.control {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+textarea.control {
+  height: auto;
+  min-height: 96px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.control-grupo {
+  position: relative;
+}
+
+.control-grupo > svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-2);
+  pointer-events: none;
+}
+
+.control-grupo > .control {
+  padding-left: 38px;
+}
+
+/* ==========================================================================
+   Tarjetas
+   ========================================================================== */
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-sm);
+}
+
+.card-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 0;
+}
+
+.card-titulo {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.card-subtitulo {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-plano::before {
+  display: none;
+}
+
+/* ==========================================================================
+   Estados de carga
+   ========================================================================== */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e9eef6;
+  border-radius: 6px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  animation: brillo 1.4s infinite;
+}
+
+@keyframes brillo {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+.spinner-oscuro {
+  border-color: rgba(37, 99, 235, 0.2);
+  border-top-color: var(--primario);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Animaciones
+   ========================================================================== */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 157, 118, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(15, 157, 118, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 157, 118, 0);
+  }
+}
+
+.animar-subir {
+  animation: subir 0.35s ease both;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .contenedor-pagina {
+    padding: 22px 18px 44px;
+  }
+}
